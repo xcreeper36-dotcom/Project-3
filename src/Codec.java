@@ -24,4 +24,18 @@ final class Codec {
         }
         return output.toByteArray();
     }
+    static Instruction decode(byte[] bytes, int offset) {
+        int mask = (1 << Op.OPCODE_BITS) - 1;
+        Op op = Op.fromCode(bytes[offset] & mask);
+        if (offset + op.size > bytes.length) throw new IllegalArgumentException("Truncated instruction");
+        long word = 0;
+        for (int i = 0; i < op.size; i++) word |= (long) (bytes[offset + i] & BYTE_MASK) << (i * BYTE_BITS);
+        int shift = Op.OPCODE_BITS;
+        int[] fields = new int[op.widths.length];
+        for (int i = 0; i < fields.length; i++) {
+            fields[i] = (int) ((word >>> shift) & ((1L << op.widths[i]) - 1));
+            shift += op.widths[i];
+        }
+        return new Instruction(op, fields);
+    }
 }

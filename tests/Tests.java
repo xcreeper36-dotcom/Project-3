@@ -14,8 +14,14 @@ final class Tests {
         String actual = HexFormat.of().formatHex(Codec.encodeAll(list, false));
         equal("1f37c01aed0f00401da70eab00009e03dd5c0e", actual);
     }
+    static void copy() throws Exception {
+        Machine machine = new Machine();
+        machine.run(Codec.encodeAll(Assembler.parse(Path.of("examples/copy.csv")), false));
+        equal("[12, 34, 56]", Arrays.toString(Arrays.copyOfRange(machine.memory, 200, 203)));
+    }
     public static void main(String[] args) throws Exception {
         fields();
+        copy();
         bytes();
         System.out.println("Tests passed");
     }
