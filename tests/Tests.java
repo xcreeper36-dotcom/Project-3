@@ -9,8 +9,14 @@ final class Tests {
         equal(List.of("A=31, B=110, C=107", "A=109, B=31, C=117", "A=39, B=29, C=684",
             "A=30, B=7, C=116, D=102, E=229"), list.stream().map(Instruction::describe).toList());
     }
+    static void bytes() throws Exception {
+        var list = Assembler.parse(Path.of("examples/spec.csv"));
+        String actual = HexFormat.of().formatHex(Codec.encodeAll(list, false));
+        equal("1f37c01aed0f00401da70eab00009e03dd5c0e", actual);
+    }
     public static void main(String[] args) throws Exception {
         fields();
+        bytes();
         System.out.println("Tests passed");
     }
 }
