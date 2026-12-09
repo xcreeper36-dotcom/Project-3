@@ -27,8 +27,19 @@ final class Tests {
         machine.execute(Assembler.parseLine("SHR,2,3,0,0"));
         equal(-16, machine.registers[3]);
     }
+    static void vector(String name, String expected) throws Exception {
+        Machine machine = new Machine();
+        machine.run(Codec.encodeAll(Assembler.parse(Path.of("examples/" + name + ".csv")), false));
+        equal(expected, Arrays.toString(Arrays.copyOfRange(machine.memory, 100, 107)));
+    }
+    static void vectors() throws Exception {
+        vector("vector1", "[64, 16, 4, 1, 8, 2, 0]");
+        vector("vector2", "[0, 0, 0, 0, 0, 0, 0]");
+        vector("vector3", "[2047, 32, 255, 1, 24, 42, 2]");
+    }
     public static void main(String[] args) throws Exception {
         fields();
+        vectors();
         alu();
         copy();
         bytes();

@@ -23,3 +23,13 @@ Java 17+. Ассемблер учебной виртуальной машины.
 
 `run.bat interpret build/alu.bin build/alu.json 200 200` — результат 16.
 Сдвиг Java int >> сохраняет знак; количество сдвига берётся по модулю 32.
+
+Этап 5: три примера vector1.csv, vector2.csv, vector3.csv.
+Первый вектор: адреса 100–106, второй: 200–206. Результат заменяет первый вектор.
+
+`run.bat assemble examples/vector1.csv build/vector1.bin`
+
+`run.bat interpret build/vector1.bin build/vector1.json 100 106`
+
+Для остальных примеров замените vector1 на vector2 или vector3.
+Ожидаемые результаты: [64,16,4,1,8,2,0], [0,0,0,0,0,0,0], [2047,32,255,1,24,42,2].
