@@ -18,7 +18,7 @@ final class Machine {
             case LOAD -> registers[f[1]] = f[0];
             case READ -> registers[f[1]] = memory[f[0]];
             case WRITE -> memory[f[1]] = registers[f[0]];
-            case SHR -> throw new UnsupportedOperationException("Stage 4");
+            case SHR -> registers[f[1]] = registers[f[2]] >> memory[registers[f[0]] + f[3]];
         }
     }
     String dump(int start, int end) {

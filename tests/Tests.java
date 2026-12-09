@@ -19,8 +19,17 @@ final class Tests {
         machine.run(Codec.encodeAll(Assembler.parse(Path.of("examples/copy.csv")), false));
         equal("[12, 34, 56]", Arrays.toString(Arrays.copyOfRange(machine.memory, 200, 203)));
     }
+    static void alu() throws Exception {
+        Machine machine = new Machine();
+        machine.run(Codec.encodeAll(Assembler.parse(Path.of("examples/alu.csv")), false));
+        equal(16, machine.memory[200]);
+        machine.registers[0] = -128;
+        machine.execute(Assembler.parseLine("SHR,2,3,0,0"));
+        equal(-16, machine.registers[3]);
+    }
     public static void main(String[] args) throws Exception {
         fields();
+        alu();
         copy();
         bytes();
         System.out.println("Tests passed");
