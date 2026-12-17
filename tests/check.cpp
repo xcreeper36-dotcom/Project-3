@@ -75,6 +75,10 @@ void testInvalidCode() {
     failed(launch({"interpret", binary, dump, "202", "200"}));
 }
 
+void testAlu() {
+    checkDump("alu", "200", "200", "[16]");
+}
+
 }
 
 int main() {
@@ -86,6 +90,7 @@ int main() {
         testing::run(testDecode, "decode");
         testing::run(testCopy, "copy");
         testing::run(testInvalidCode, "invalid bytecode");
+        testing::run(testAlu, "ALU");
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';
