@@ -55,6 +55,26 @@ void testDecode() {
     require(cursor == data.size(), "Wrong instruction length");
 }
 
+const std::string dump = "build/test-data/dump.json";
+
+void checkDump(const std::string& name, const std::string& start, const std::string& end,
+               const std::string& expected) {
+    succeeded(assemble("examples/" + name + ".csv"));
+    succeeded(launch({"interpret", binary, dump, start, end}));
+    require(load(dump, std::ios::in) == expected + "\n", "Wrong memory dump: " + name);
+}
+
+void testCopy() {
+    checkDump("copy", "200", "202", "[12, 34, 56]");
+}
+
+void testInvalidCode() {
+    vm::writeBinary(binary, {0x1f});
+    failed(launch({"interpret", binary, dump, "0", "0"}));
+    succeeded(assemble("examples/copy.csv"));
+    failed(launch({"interpret", binary, dump, "202", "200"}));
+}
+
 }
 
 int main() {
@@ -64,6 +84,8 @@ int main() {
         testing::run(testOperands, "invalid operands");
         testing::run(testBytecode, "bytecode");
         testing::run(testDecode, "decode");
+        testing::run(testCopy, "copy");
+        testing::run(testInvalidCode, "invalid bytecode");
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';

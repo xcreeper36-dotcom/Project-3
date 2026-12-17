@@ -4,5 +4,5 @@ if exist "%SystemDrive%\msys64\ucrt64\bin\g++.exe" set "PATH=%SystemDrive%\msys6
 cd /d "%~dp0"
 if not exist build mkdir build
 g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -finput-charset=UTF-8 -fexec-charset=UTF-8 src/Application.cpp ^
- src/Codec.cpp src/Instruction.cpp src/main.cpp -o build/practice3.exe
+ src/Codec.cpp src/Instruction.cpp src/Machine.cpp src/main.cpp -o build/practice3.exe
 exit /b %errorlevel%
