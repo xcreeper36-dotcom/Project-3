@@ -1,5 +1,6 @@
 #include "TestSupport.hpp"
 #include "../src/Instruction.hpp"
+#include "../src/Codec.hpp"
 
 namespace {
 using namespace testing;
@@ -31,11 +32,27 @@ void testOperands() {
     failed(launch({}));
 }
 
-void testParserCli() {
+void testBytecode() {
     const auto result = assemble("examples/spec.csv", true);
     succeeded(result);
-    contains(result, "A=31, B=110, C=107");
-    contains(result, "A=30, B=7, C=116, D=102, E=229");
+    const vm::Bytes expected{
+        0x1f, 0x37, 0xc0, 0x1a, 0xed, 0x0f, 0x00, 0x40, 0x1d,
+        0xa7, 0x0e, 0xab, 0x00, 0x00, 0x9e, 0x03, 0xdd, 0x5c, 0x0e
+    };
+    require(vm::readBinary(binary) == expected, "Machine code differs from specification");
+    contains(result, "Bytes: 19");
+}
+
+void testDecode() {
+    const auto program = vm::parse("examples/spec.csv");
+    const auto data = vm::encode(program);
+    std::size_t cursor = vm::zero;
+    for (const auto& instruction : program) {
+        const auto decoded = vm::decode(data, cursor);
+        require(decoded.op == instruction.op, "Wrong opcode");
+        require(decoded.fields == instruction.fields, "Wrong operands");
+    }
+    require(cursor == data.size(), "Wrong instruction length");
 }
 
 }
@@ -45,7 +62,8 @@ int main() {
         std::filesystem::create_directories(testing::folder);
         testing::run(testParser, "parser");
         testing::run(testOperands, "invalid operands");
-        testing::run(testParserCli, "assembler output");
+        testing::run(testBytecode, "bytecode");
+        testing::run(testDecode, "decode");
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';

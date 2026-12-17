@@ -1,4 +1,5 @@
 #include "Application.hpp"
+#include "Codec.hpp"
 #include "Instruction.hpp"
 #include <iostream>
 #include <stdexcept>
@@ -17,7 +18,10 @@ void assemble(int argc, char** argv) {
     const bool test = argc == testCount;
     if (test && std::string(argv[testIndex]) != "--test") throw std::runtime_error("Unknown option");
     const auto program = vm::parse(argv[inputIndex]);
-    if (test) vm::printFields(program);
+    const auto bytes = vm::encode(program);
+    vm::writeBinary(argv[outputIndex], bytes);
+    std::cout << "Bytes: " << bytes.size() << '\n';
+    if (test) vm::printBytes(bytes);
 }
 }
 int application(int argc, char** argv) {
