@@ -79,6 +79,18 @@ void testAlu() {
     checkDump("alu", "200", "200", "[16]");
 }
 
+void testVector1() {
+    checkDump("vector1", "100", "106", "[64, 16, 4, 1, 8, 2, 0]");
+}
+
+void testVector2() {
+    checkDump("vector2", "100", "106", "[0, 0, 0, 0, 0, 0, 0]");
+}
+
+void testVector3() {
+    checkDump("vector3", "100", "106", "[2047, 32, 255, 1, 24, 42, 2]");
+}
+
 }
 
 int main() {
@@ -91,6 +103,9 @@ int main() {
         testing::run(testCopy, "copy");
         testing::run(testInvalidCode, "invalid bytecode");
         testing::run(testAlu, "ALU");
+        testing::run(testVector1, "vector 1");
+        testing::run(testVector2, "vector 2");
+        testing::run(testVector3, "vector 3");
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';
